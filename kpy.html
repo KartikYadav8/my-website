@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Website</title>
+
+<style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        text-align: center;
+    }
+
+    header {
+        background: #333;
+        color: white;
+        padding: 15px;
+    }
+
+    nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    section {
+        display: none;
+        padding: 20px;
+    }
+
+    .active {
+        display: block;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: blue;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    input, textarea {
+        padding: 10px;
+        width: 200px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Website</h1>
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- Home -->
+<section id="home" class="active">
+    <h2>Welcome to My Website</h2>
+    <p>This is the home page.</p>
+    <button onclick="showMessage()">Click Me</button>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>I am a web developer learning frontend development.</p>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your Name" required><br><br>
+        <input type="email" placeholder="Your Email" required><br><br>
+        <textarea placeholder="Your Message"></textarea><br><br>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<script>
+function showPage(pageId) {
+    let sections = document.querySelectorAll("section");
+    sections.forEach(section => section.classList.remove("active"));
+
+    document.getElementById(pageId).classList.add("active");
+}
+
+function showMessage() {
+    alert("Welcome to my website!");
+}
+
+function handleSubmit(e) {
+    e.preventDefault();
+    alert("Message sent successfully!");
+}
+</script>
+
+</body>
+</html>
